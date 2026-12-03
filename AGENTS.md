@@ -34,6 +34,7 @@ use the editor.
 - Serve the uploaded profile HTML byte-for-byte from public and embed it in a full-viewport iframe at the index route to preserve its independent styles and scripts.
 - Apply viewport overscroll containment from the iframe host on load, not by rewriting the uploaded document, to preserve its animations and prevent mobile edge bounce.
 - Lock horizontal document scrolling (html overflow-x) and pin the iframe width (width 1px + min-width 100%) from the host, never touch-action, so inner swipe galleries and drags keep working while iOS cannot pan the page sideways.
+- Add requested card-face technology labels from the iframe host using the uploaded document's existing project data, so the source stays byte-for-byte intact and folder copies preserve the labels.
 
 ## Linting
 

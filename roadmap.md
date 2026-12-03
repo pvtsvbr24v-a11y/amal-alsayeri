@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Show each project's existing programming languages and tools on its card face; seven cards and project opening verified at phone, tablet, and desktop sizes; uploaded file unchanged.
+
 - [x] Replace the displayed profile with uploaded version 3 byte-for-byte; mobile/desktop project flow verified; deployment requested at the existing URL
 
 - [x] Stop sideways page movement on iPhone/iPad (document-edge horizontal lock + iframe width pin), animations untouched — Chromium mobile checked; real Safari needs user confirmation

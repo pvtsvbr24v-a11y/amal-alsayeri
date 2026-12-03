@@ -24,8 +24,43 @@ function stabilizeProfileViewport(event: SyntheticEvent<HTMLIFrameElement>): voi
   // Lock sideways movement at the document edge only; body already clips, and
   // inner galleries keep their own horizontal scrolling.
   style.textContent =
-    "html { overflow-x: hidden; max-width: 100%; } html, body { overscroll-behavior: none; }";
+    "html { overflow-x: hidden; max-width: 100%; } html, body { overscroll-behavior: none; }" +
+    ".card .project-tools { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; font: 700 12px/1.7 'Space Mono', monospace; direction: ltr; justify-content: flex-end; color: var(--t); }";
   profile.head.append(style);
+  showProjectTools(profile);
+}
+
+function showProjectTools(profile: Document): void {
+  // Read the uploaded document's own project data, without evaluating scripts
+  // or changing the original file. Project-folder copies retain these labels.
+  const source = Array.from(profile.scripts, (script) => script.textContent).join("\n");
+  const projects = new Map<string, Array<string>>();
+  for (const match of source.matchAll(/\{f:'([^']+)',tools:\[([^\]]*)\]/gu)) {
+    const name = match[1];
+    const tools = match[2];
+    if (name === undefined || tools === undefined) {
+      continue;
+    }
+    projects.set(
+      name,
+      Array.from(tools.matchAll(/'([^']+)'/gu), (tool) => tool[1] ?? ""),
+    );
+  }
+  for (const card of profile.querySelectorAll("#stack .card")) {
+    const name = card.querySelector(".ct")?.textContent ?? "";
+    const tools = projects.get(name);
+    if (tools === undefined || tools.length === 0) {
+      continue;
+    }
+    const labels = profile.createElement("span");
+    labels.className = "project-tools";
+    for (const tool of tools) {
+      const label = profile.createElement("span");
+      label.textContent = tool;
+      labels.append(label);
+    }
+    card.querySelector(".cm")?.after(labels);
+  }
 }
 
 function Index() {
