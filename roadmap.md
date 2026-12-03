@@ -1,7 +1,7 @@
 # Roadmap
 
 - [x] Show Qiyaf's user-confirmed cybersecurity, cloud computing, and artificial intelligence domains on its card; mobile/desktop visibility and project opening verified.
-- [ ] Add any additional Qiyaf programming languages after the user supplies their names (awaiting answer).
+- [x] Add Qiyaf's user-supplied languages and tools (from their screenshot) to its card face; 26 labels verified readable and inside the card at phone size; project detail still opens.
 
 - [x] Show each project's existing programming languages and tools on its card face; seven cards and project opening verified at phone, tablet, and desktop sizes; uploaded file unchanged.
 

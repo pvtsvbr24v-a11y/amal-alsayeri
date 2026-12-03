@@ -15,6 +15,35 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+// Qiyaf's technology labels, as supplied by the user's own screenshot: the
+// document's own entries merged with the languages, data, maps, AI and tooling
+// names it lists.
+const QIYAF_TOOLS = [
+  "Lovable",
+  "PHP 8.3",
+  "Laravel 13",
+  "API",
+  "PWA",
+  "Inertia",
+  "React 19",
+  "TypeScript",
+  "Tailwind CSS 4",
+  "CSS",
+  "SQLite",
+  "SQL",
+  "JSON",
+  "GeoJSON",
+  "MapLibre",
+  "Lucide",
+  "OpenAI",
+  "ElevenLabs",
+  "Vite",
+  "Pest",
+  "PHPStan",
+  "Pint",
+  "GitHub Actions",
+];
+
 function stabilizeProfileViewport(event: SyntheticEvent<HTMLIFrameElement>): void {
   const profile = event.currentTarget.contentDocument;
   if (profile === null) {
@@ -48,7 +77,7 @@ function showProjectTools(profile: Document): void {
   }
   for (const card of profile.querySelectorAll("#stack .card")) {
     const name = card.querySelector(".ct")?.textContent ?? "";
-    const tools = projects.get(name);
+    const tools = name === "Qiyaf" ? QIYAF_TOOLS : projects.get(name);
     if (tools === undefined || tools.length === 0) {
       continue;
     }
