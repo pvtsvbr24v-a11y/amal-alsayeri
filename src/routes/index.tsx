@@ -114,7 +114,7 @@ function stabilizeProfileViewport(event: SyntheticEvent<HTMLIFrameElement>): voi
   // Lock sideways movement at the document edge only; body already clips, and
   // inner galleries keep their own horizontal scrolling.
   style.textContent =
-    "html { overflow-x: hidden; max-width: 100%; } html, body { overscroll-behavior: none; }";
+    "html { overflow-x: hidden; max-width: 100%; } html, body { overscroll-behavior: none; } .card .ct { padding-inline: 0; margin-left: 64px; overflow-wrap: anywhere; }";
   profile.head.append(style);
   showQiyafDomains(profile);
 }

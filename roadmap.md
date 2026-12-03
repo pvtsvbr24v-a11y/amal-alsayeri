@@ -18,3 +18,4 @@
 - [x] Move Qiyaf's Arabic domain labels off the card face into pill badges inside its project detail; card face, detail badges, and no leak into other projects verified at phone size; lint clean
 
 - [x] Remove tool/language labels from every card face; Qiyaf detail shows its full 23-item tool list plus domain badges; verified at phone size
+- [x] Keep project titles clear of the play control; all seven cards checked at 390, 430, 440, 768, and 1280px and the project detail opens; uploaded file and animations unchanged.
