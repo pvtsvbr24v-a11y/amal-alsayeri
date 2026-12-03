@@ -35,7 +35,7 @@ use the editor.
 - Apply viewport overscroll containment from the iframe host on load, not by rewriting the uploaded document, to preserve its animations and prevent mobile edge bounce.
 - Lock horizontal document scrolling (html overflow-x) and pin the iframe width (width 1px + min-width 100%) from the host, never touch-action, so inner swipe galleries and drags keep working while iOS cannot pan the page sideways.
 - Keep project card faces as the uploaded document renders them; extra project details (Qiyaf's full tool list and domain badges) are added from the iframe host into the project detail only, so the source stays byte-for-byte intact and cards stay uncluttered.
-- Reserve the card title's physical left margin from the iframe host for the play control; mixed-direction titles must not depend on logical padding, so English titles cannot overlap the left-side control.
+- Reserve the card title's physical left margin and explicit remaining width from the iframe host for the play control; isolate bidirectional text so mixed-direction titles cannot escape that space in Safari.
 
 ## Linting
 

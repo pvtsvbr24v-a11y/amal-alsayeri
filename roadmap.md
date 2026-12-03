@@ -19,3 +19,4 @@
 
 - [x] Remove tool/language labels from every card face; Qiyaf detail shows its full 23-item tool list plus domain badges; verified at phone size
 - [x] Keep project titles clear of the play control; all seven cards checked at 390, 430, 440, 768, and 1280px and the project detail opens; uploaded file and animations unchanged.
+- [x] Reinforce the title's reserved width and bidirectional isolation after the reported last-card overlap; seven titles and last-project opening verified at 320, 390, 430, 768, and 1280px; lint and routing test pass; real Safari remains unverified, uploaded document unchanged.
