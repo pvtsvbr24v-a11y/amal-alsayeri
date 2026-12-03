@@ -783,7 +783,7 @@ if(RM)mouse.classList.add('show');
 const PL=[...document.querySelectorAll('.px-layer')];
 const par=(x,y)=>{if(RM)return;PL.forEach(el=>{if(el.classList.contains('drag'))return;const d=+el.dataset.d;el.style.translate=`${x*d}px ${y*d}px`})};
 scr.addEventListener('pointermove',e=>{const r=scr.getBoundingClientRect();par((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)});
-let t0=0;if(!RM&&!fine){const loop=t=>{if(!sheet.classList.contains('on'))par(Math.sin(t/2200)*.5,Math.cos(t/2700)*.4);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+let t0=0;/* الخلفية تبقى ثابتة: لا اهتزاز تلقائي للصفحة */
 // draggable stickers
 document.querySelectorAll('.drg').forEach(n=>{let sx,sy,ox=0,oy=0,on=false,moved=false;
  n.addEventListener('pointerdown',e=>{on=true;moved=false;sx=e.clientX;sy=e.clientY;ox=+n.dataset.x||0;oy=+n.dataset.y||0;n.classList.add('drag');n.setPointerCapture(e.pointerId);e.stopPropagation()});
