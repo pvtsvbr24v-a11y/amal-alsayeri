@@ -59,6 +59,14 @@ function showProjectTools(profile: Document): void {
       label.textContent = tool;
       labels.append(label);
     }
+    if (name === "Qiyaf") {
+      for (const domain of ["أمن سيبراني", "حوسبة سحابية", "ذكاء اصطناعي"]) {
+        const label = profile.createElement("span");
+        label.dir = "rtl";
+        label.textContent = domain;
+        labels.append(label);
+      }
+    }
     card.querySelector(".cm")?.after(labels);
   }
 }
