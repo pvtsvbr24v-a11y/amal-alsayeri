@@ -44,6 +44,45 @@ const QIYAF_TOOLS = [
   "GitHub Actions",
 ];
 
+// Qiyaf's technology domains: shown as badges inside the project detail, not on
+// the card face.
+const QIYAF_DOMAINS = ["أمن سيبراني", "حوسبة سحابية", "ذكاء اصطناعي"];
+
+function showQiyafDomains(profile: Document): void {
+  // The uploaded document rebuilds the detail sheet on every project open, so
+  // the badges are re-added from the host whenever that content changes.
+  const sheet = profile.querySelector("#sb");
+  if (sheet === null) {
+    return;
+  }
+  const addBadges = (): void => {
+    if (sheet.querySelector(".qiyaf-domains") !== null) {
+      return;
+    }
+    if (sheet.querySelector("h3")?.textContent !== "Qiyaf") {
+      return;
+    }
+    const body = sheet.querySelector(".fbody") ?? sheet;
+    const section = profile.createElement("div");
+    section.className = "lay l2 qiyaf-domains";
+    const heading = profile.createElement("h4");
+    heading.textContent = "المجالات التقنية";
+    const badges = profile.createElement("div");
+    badges.className = "tags";
+    for (const domain of QIYAF_DOMAINS) {
+      const badge = profile.createElement("span");
+      badge.dir = "rtl";
+      badge.textContent = domain;
+      badges.append(badge);
+    }
+    section.append(heading, badges);
+    body.append(section);
+  };
+  const observer = new MutationObserver(addBadges);
+  observer.observe(sheet, { childList: true, subtree: true });
+  addBadges();
+}
+
 function stabilizeProfileViewport(event: SyntheticEvent<HTMLIFrameElement>): void {
   const profile = event.currentTarget.contentDocument;
   if (profile === null) {
@@ -57,6 +96,7 @@ function stabilizeProfileViewport(event: SyntheticEvent<HTMLIFrameElement>): voi
     ".card .project-tools { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; font: 700 12px/1.7 'Space Mono', monospace; direction: ltr; justify-content: flex-end; color: var(--t); }";
   profile.head.append(style);
   showProjectTools(profile);
+  showQiyafDomains(profile);
 }
 
 function showProjectTools(profile: Document): void {
@@ -87,14 +127,6 @@ function showProjectTools(profile: Document): void {
       const label = profile.createElement("span");
       label.textContent = tool;
       labels.append(label);
-    }
-    if (name === "Qiyaf") {
-      for (const domain of ["أمن سيبراني", "حوسبة سحابية", "ذكاء اصطناعي"]) {
-        const label = profile.createElement("span");
-        label.dir = "rtl";
-        label.textContent = domain;
-        labels.append(label);
-      }
     }
     card.querySelector(".cm")?.after(labels);
   }
