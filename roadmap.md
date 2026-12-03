@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Replace the displayed profile with uploaded version 3 byte-for-byte; mobile/desktop project flow verified; deployment requested at the existing URL
+
 - [x] Stop sideways page movement on iPhone/iPad (document-edge horizontal lock + iframe width pin), animations untouched — Chromium mobile checked; real Safari needs user confirmation
 
 - [x] Contain mobile viewport bounce and white edges in the profile host without changing typing or sticker animations — Chromium mobile/desktop scroll checked; actual iPhone Safari requires user confirmation
