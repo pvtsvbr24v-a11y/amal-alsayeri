@@ -16,3 +16,5 @@
 - [x] Checked the uploaded screenshot IMG_2758.png (hero: dark wallpaper, pills, pixel stickers)
 - [x] Keep remaining self-motions unchanged (floating stickers, scrolling text bands, twinkling sparkle, bobbing icons/arrow) — user chose to stop only the page sway
 - [x] Move Qiyaf's Arabic domain labels off the card face into pill badges inside its project detail; card face, detail badges, and no leak into other projects verified at phone size; lint clean
+
+- [x] Remove tool/language labels from every card face; Qiyaf detail shows its full 23-item tool list plus domain badges; verified at phone size

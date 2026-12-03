@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-// Qiyaf's technology labels, as supplied by the user's own screenshot: the
+// Qiyaf's technology labels for its project detail, as supplied by the user's own screenshot: the
 // document's own entries merged with the languages, data, maps, AI and tooling
 // names it lists.
 const QIYAF_TOOLS = [
@@ -62,6 +62,7 @@ function showQiyafDomains(profile: Document): void {
     if (sheet.querySelector("h3")?.textContent !== "Qiyaf") {
       return;
     }
+    showQiyafTools(profile, sheet);
     const body = sheet.querySelector(".fbody") ?? sheet;
     const section = profile.createElement("div");
     section.className = "lay l2 qiyaf-domains";
@@ -83,6 +84,27 @@ function showQiyafDomains(profile: Document): void {
   addBadges();
 }
 
+function showQiyafTools(profile: Document, sheet: Element): void {
+  // The document's own tools section lists only part of Qiyaf's stack; fill it
+  // with the user-supplied list.
+  for (const heading of sheet.querySelectorAll("h4")) {
+    if (heading.textContent !== "الأدوات البرمجية") {
+      continue;
+    }
+    const tags = heading.parentElement?.querySelector(".tags");
+    if (tags === null || tags === undefined) {
+      continue;
+    }
+    tags.replaceChildren(
+      ...QIYAF_TOOLS.map((tool) => {
+        const tag = profile.createElement("span");
+        tag.textContent = tool;
+        return tag;
+      }),
+    );
+  }
+}
+
 function stabilizeProfileViewport(event: SyntheticEvent<HTMLIFrameElement>): void {
   const profile = event.currentTarget.contentDocument;
   if (profile === null) {
@@ -92,44 +114,9 @@ function stabilizeProfileViewport(event: SyntheticEvent<HTMLIFrameElement>): voi
   // Lock sideways movement at the document edge only; body already clips, and
   // inner galleries keep their own horizontal scrolling.
   style.textContent =
-    "html { overflow-x: hidden; max-width: 100%; } html, body { overscroll-behavior: none; }" +
-    ".card .project-tools { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; font: 700 12px/1.7 'Space Mono', monospace; direction: ltr; justify-content: flex-end; color: var(--t); }";
+    "html { overflow-x: hidden; max-width: 100%; } html, body { overscroll-behavior: none; }";
   profile.head.append(style);
-  showProjectTools(profile);
   showQiyafDomains(profile);
-}
-
-function showProjectTools(profile: Document): void {
-  // Read the uploaded document's own project data, without evaluating scripts
-  // or changing the original file. Project-folder copies retain these labels.
-  const source = Array.from(profile.scripts, (script) => script.textContent).join("\n");
-  const projects = new Map<string, Array<string>>();
-  for (const match of source.matchAll(/\{f:'([^']+)',tools:\[([^\]]*)\]/gu)) {
-    const name = match[1];
-    const tools = match[2];
-    if (name === undefined || tools === undefined) {
-      continue;
-    }
-    projects.set(
-      name,
-      Array.from(tools.matchAll(/'([^']+)'/gu), (tool) => tool[1] ?? ""),
-    );
-  }
-  for (const card of profile.querySelectorAll("#stack .card")) {
-    const name = card.querySelector(".ct")?.textContent ?? "";
-    const tools = name === "Qiyaf" ? QIYAF_TOOLS : projects.get(name);
-    if (tools === undefined || tools.length === 0) {
-      continue;
-    }
-    const labels = profile.createElement("span");
-    labels.className = "project-tools";
-    for (const tool of tools) {
-      const label = profile.createElement("span");
-      label.textContent = tool;
-      labels.append(label);
-    }
-    card.querySelector(".cm")?.after(labels);
-  }
 }
 
 function Index() {
