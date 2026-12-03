@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Contain mobile viewport bounce and white edges in the profile host without changing typing or sticker animations — Chromium mobile/desktop scroll checked; actual iPhone Safari requires user confirmation
 - [x] Serve the uploaded profile HTML at a public URL (iframe at `/`)
 - [x] Keep the typing animation exactly as the file has it — speed untouched
 - [x] Stop the page's own sway (the dark wallpaper drifting on its own) — idle parallax loop removed

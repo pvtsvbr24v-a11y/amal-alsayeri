@@ -32,6 +32,7 @@ use the editor.
 ## Uploaded HTML hosting
 
 - Serve the uploaded profile HTML byte-for-byte from public and embed it in a full-viewport iframe at the index route to preserve its independent styles and scripts.
+- Apply viewport overscroll containment from the iframe host on load, not by rewriting the uploaded document, to preserve its animations and prevent mobile edge bounce.
 
 ## Linting
 
