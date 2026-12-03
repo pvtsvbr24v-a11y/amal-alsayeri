@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Stop sideways page movement on iPhone/iPad (document-edge horizontal lock + iframe width pin), animations untouched — Chromium mobile checked; real Safari needs user confirmation
+
 - [x] Contain mobile viewport bounce and white edges in the profile host without changing typing or sticker animations — Chromium mobile/desktop scroll checked; actual iPhone Safari requires user confirmation
 - [x] Serve the uploaded profile HTML at a public URL (iframe at `/`)
 - [x] Keep the typing animation exactly as the file has it — speed untouched
