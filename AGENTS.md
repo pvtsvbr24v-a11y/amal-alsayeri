@@ -29,6 +29,10 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
+## Uploaded HTML hosting
+
+- Serve the uploaded profile HTML byte-for-byte from public and embed it in a full-viewport iframe at the index route to preserve its independent styles and scripts.
+
 ## Linting
 
 The `lint` script runs ESLint, then Oxlint with the strict rule set in
