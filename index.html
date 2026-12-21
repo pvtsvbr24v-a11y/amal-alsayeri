@@ -166,6 +166,10 @@ function stabilizeProfileViewport(event) {
 
 
 const frame = document.getElementById("profile");
-frame.addEventListener("load", stabilizeProfileViewport);
+frame.addEventListener("load", (event) => {
+  stabilizeProfileViewport(event);
+  const doc = frame.contentDocument;
+  if (doc) { const script=doc.createElement("script"); script.src="./portfolio-admin.js?v=1"; doc.body.append(script); }
+});
 frame.src = "./Amal-Alsayeri-profile.html";
 </script></body></html>
