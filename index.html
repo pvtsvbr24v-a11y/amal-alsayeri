@@ -1,23 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import type { SyntheticEvent } from "react";
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Amal Alsayeri | بروفايلي" },
-      { name: "description", content: "الملف الشخصي ومشاريع Amal Alsayeri." },
-      { property: "og:title", content: "Amal Alsayeri | بروفايلي" },
-      { property: "og:description", content: "الملف الشخصي ومشاريع Amal Alsayeri." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: Index,
-});
-
-// Qiyaf's technology labels for its project detail, as supplied by the user's own screenshot: the
-// document's own entries merged with the languages, data, maps, AI and tooling
-// names it lists.
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Amal Alsayeri | بروفايلي</title><meta name="description" content="الملف الشخصي ومشاريع Amal Alsayeri."><style>html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#110920}iframe{position:fixed;inset:0;display:block;width:1px;min-width:100%;height:100%;border:0;overscroll-behavior:none}</style></head><body><iframe id="profile" title="Amal Alsayeri — بروفايلي"></iframe><script>
 const QIYAF_TOOLS = [
   "Lovable",
   "PHP 8.3",
@@ -48,14 +30,14 @@ const QIYAF_TOOLS = [
 // the card face.
 const QIYAF_DOMAINS = ["أمن سيبراني", "حوسبة سحابية", "ذكاء اصطناعي"];
 
-function showQiyafDomains(profile: Document): void {
+function showQiyafDomains(profile) {
   // The uploaded document rebuilds the detail sheet on every project open, so
   // the badges are re-added from the host whenever that content changes.
   const sheet = profile.querySelector("#sb");
   if (sheet === null) {
     return;
   }
-  const addBadges = (): void => {
+  const addBadges = () => {
     if (sheet.querySelector(".qiyaf-domains") !== null) {
       return;
     }
@@ -84,7 +66,7 @@ function showQiyafDomains(profile: Document): void {
   addBadges();
 }
 
-function showQiyafTools(profile: Document, sheet: Element): void {
+function showQiyafTools(profile, sheet) {
   // The document's own tools section lists only part of Qiyaf's stack; fill it
   // with the user-supplied list.
   for (const heading of sheet.querySelectorAll("h4")) {
@@ -105,7 +87,7 @@ function showQiyafTools(profile: Document, sheet: Element): void {
   }
 }
 
-function stabilizeProfileViewport(event: SyntheticEvent<HTMLIFrameElement>): void {
+function stabilizeProfileViewport(event) {
   const profile = event.currentTarget.contentDocument;
   if (profile === null) {
     return;
@@ -148,23 +130,23 @@ function stabilizeProfileViewport(event: SyntheticEvent<HTMLIFrameElement>): voi
     dialog.append(message, author, close);
     profile.body.append(dialog);
     const prepare = () => {
-      pinBoard.querySelectorAll<HTMLElement>(".pn2.hr").forEach((heart) => {
+      pinBoard.querySelectorAll(".pn2.hr").forEach((heart) => {
         heart.tabIndex = 0;
         heart.setAttribute("role", "button");
         heart.setAttribute("aria-label", "قراءة الرسالة كاملة");
       });
     };
-    const openMessage = (heart: Element) => {
+    const openMessage = (heart) => {
       message.textContent = heart.querySelector("p")?.textContent ?? "";
       author.textContent = heart.querySelector("small")?.textContent ?? "";
       if (!dialog.open) dialog.showModal();
     };
     pinBoard.addEventListener("click", (e) => {
-      const heart = (e.target as Element | null)?.closest(".pn2.hr");
+      const heart = e.target?.closest(".pn2.hr");
       if (heart) openMessage(heart);
     });
     pinBoard.addEventListener("keydown", (e) => {
-      const heart = (e.target as Element | null)?.closest(".pn2.hr");
+      const heart = e.target?.closest(".pn2.hr");
       if (heart && (e.key === "Enter" || e.key === " ")) {
         e.preventDefault();
         openMessage(heart);
@@ -182,13 +164,8 @@ function stabilizeProfileViewport(event: SyntheticEvent<HTMLIFrameElement>): voi
   showQiyafDomains(profile);
 }
 
-function Index() {
-  return (
-    <iframe
-      className="profile-host"
-      src="/Amal-Alsayeri-profile.html"
-      title="Amal Alsayeri — بروفايلي"
-      onLoad={stabilizeProfileViewport}
-    />
-  );
-}
+
+const frame = document.getElementById("profile");
+frame.addEventListener("load", stabilizeProfileViewport);
+frame.src = "./Amal-Alsayeri-profile.html";
+</script></body></html>
